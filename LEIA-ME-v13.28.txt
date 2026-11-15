@@ -1,0 +1,5 @@
+PROTEGE v13.28 — correção visual do público de atendimento
+Aplicar os arquivos mantendo a estrutura de pastas. Este patch é incremental sobre v13.27.
+Inclui CSS isolado, HTML corrigido e teste de regressão.
+Teste npm test sobre projeto consolidado: 10/10 aprovados.
+Não foram realizados testes em navegador/mobile ou Supabase real.

@@ -1,0 +1,45 @@
+/* PROTEGE: público de atendimento — escopo restrito aos novos campos. */
+.publico-atendimento.full-field {
+  box-sizing:border-box; min-width:0; width:100%; margin:6px 0 4px;
+  padding:18px 20px 20px; border:1px solid #e5d9e9;
+  border-radius:14px; background:#fcf9fd;
+}
+.publico-atendimento legend {
+  padding:0 7px; color:#4d4553; font-size:15px;
+  font-weight:700; line-height:1.4;
+}
+.publico-obrigatorio { color:#8b477c; }
+.publico-atendimento .publico-ajuda {
+  margin:0 0 15px; font-size:13px; line-height:1.5; color:#746f7c;
+}
+.publico-atendimento .publico-opcoes {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+}
+.publico-atendimento label.publico-opcao {
+  box-sizing:border-box; display:flex !important; flex-direction:row !important;
+  align-items:center !important; justify-content:flex-start; gap:12px !important;
+  min-width:0; margin:0; padding:14px 16px; cursor:pointer;
+  border:1px solid #e6dbe9; border-radius:12px; background:#fff;
+  font-size:14px; font-weight:600; line-height:1.4; color:#443a4b;
+}
+.publico-atendimento label.publico-opcao:has(input:checked) {
+  border-color:#a779b4; background:#f7effa;
+}
+.publico-atendimento label.publico-opcao:focus-within {
+  outline:2px solid #8a4c9e; outline-offset:2px;
+}
+.publico-atendimento input[type="checkbox"] {
+  appearance:auto !important; -webkit-appearance:checkbox !important;
+  display:inline-block !important; position:static !important;
+  width:19px !important; height:19px !important; min-width:19px !important;
+  min-height:19px !important; max-width:19px !important;
+  margin:0 !important; padding:0 !important; flex:0 0 19px !important;
+  border:initial; border-radius:initial; box-shadow:none;
+  accent-color:#7a3fa0; vertical-align:middle;
+}
+.publico-atendimento .publico-opcao span { flex:1; min-width:0; }
+@media(max-width:620px) {
+  .publico-atendimento.full-field { padding:15px 14px 16px; }
+  .publico-atendimento .publico-opcoes { grid-template-columns:1fr; gap:9px; }
+  .publico-atendimento label.publico-opcao { padding:13px 12px; }
+}
