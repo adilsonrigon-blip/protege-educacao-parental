@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="v13140.css?v=13140"><link rel="stylesheet" href="v13141.css?v=13142">
 <link rel="stylesheet" href="v13210.css?v=13210"><link rel="stylesheet" href="v13240.css?v=132429"><link rel="stylesheet" href="tipografia-leitura-v13247.css?v=13247">
 <link rel="stylesheet" href="tipografia-padrao-v132413.css?v=132413">
-<link rel="stylesheet" href="proteje-autocomplete.css?v=3"><link rel="stylesheet" href="publico-atendimento-protege-v1328.css?v=1328">
+<link rel="stylesheet" href="proteje-autocomplete.css?v=3"><link rel="stylesheet" href="publico-atendimento-protege-v1329.css?v=1329">
 </head>
 <body class="app-page cadastro-workspace-page" data-requires-auth="true">
   <aside class="sidebar"><div class="sidebar-brand"><img src="logo-protege.jpeg" alt="Protege"></div><nav><a href="dashboard.html">Dashboard</a><details class="sidebar-group" open><summary>Cadastros</summary><div class="sidebar-submenu"><a href="familias-interessadas.html">Famílias interessadas <span id="sidebarLeadCount" class="nav-badge">0</span></a><a href="adolescentes-interessados.html">Adolescentes interessados <span id="sidebarAdolescentLeadCount" class="nav-badge">0</span></a><a href="pre-cadastro-profissionais.html">Pré-cadastros profissionais <span id="sidebarProfessionalPreCount" class="nav-badge">0</span></a><a href="familias.html">Famílias</a><a href="adolescentes.html">Adolescentes</a><a class="active" href="profissionais.html">Profissionais</a><a href="ongs.html">ONGs</a></div></details><a href="agenda.html">Agenda</a><a href="atendimentos.html">Atendimentos</a><a href="banners.html">Banners da Home</a><a href="conteudos.html">Conteúdos</a><a href="quem-somos-admin.html">Quem Somos</a><a href="relatorios.html">Relatórios</a><a href="auditoria.html">Auditoria</a></nav><button id="logoutBtn" class="sidebar-logout" type="button">Sair</button></aside>
@@ -63,8 +63,8 @@
   <legend>Público de atendimento <span class="publico-obrigatorio">*</span></legend>
   <p class="publico-ajuda" id="publico-atendimento-ajuda">Selecione uma ou as duas opções de atendimento.</p>
   <div class="publico-opcoes">
-    <label class="publico-opcao"><input type="checkbox" name="atende_familia" value="true"><span>Atende Família</span></label>
-    <label class="publico-opcao"><input type="checkbox" name="atende_adolescente" value="true"><span>Atende Adolescente</span></label>
+    <label class="publico-opcao"><input type="checkbox" name="atende_familia" value="true"><span>Família</span></label>
+    <label class="publico-opcao"><input type="checkbox" name="atende_adolescente" value="true"><span>Adolescente</span></label>
   </div>
 </fieldset><label>Perfil de acesso<select id="professionalProfile" name="perfil" required><option value="profissional">Profissional</option><option value="admin">Administrador</option></select></label>
         <label>Status<select name="status"><option value="ativo">Ativo</option><option value="inativo">Inativo</option></select></label>
@@ -86,12 +86,12 @@
 <section id="professionalEditSection" class="record-edit-section" hidden><form id="professionalEditForm" class="form-grid record-edit-form">
 <label>Nome completo<input name="nome" required></label><label>E-mail<input name="email" type="email" required></label>
 <label>Telefone (com DDI para estrangeiros)<input name="telefone" inputmode="tel" autocomplete="tel" placeholder="+55 11 99999-9999"></label><label>País de residência<select name="pais"><option value="BR">Brasil</option></select></label><label>Tipo de documento<select name="tipo_documento"><option value="cpf">CPF</option><option value="passaporte">Passaporte</option><option value="identidade_estrangeira">Identidade estrangeira</option><option value="outro">Outro</option></select></label><label>Número do documento<input name="numero_documento" maxlength="60"></label><label>Endereço<input name="logradouro" maxlength="180"></label><label>Cidade<input name="cidade" maxlength="120"></label><label>Estado / região<input name="estado" maxlength="120"></label><label>Código postal<input name="cep" maxlength="20"></label><label>Especialidade / função<input name="especialidade" required data-profession-autocomplete></label>
-<fieldset class="publico-atendimento full-field" aria-describedby="publico-atendimento-ajuda">
+<fieldset class="publico-atendimento full-field" aria-describedby="publico-atendimento-ajuda-edicao">
   <legend>Público de atendimento <span class="publico-obrigatorio">*</span></legend>
-  <p class="publico-ajuda" id="publico-atendimento-ajuda">Selecione uma ou as duas opções de atendimento.</p>
+  <p class="publico-ajuda" id="publico-atendimento-ajuda-edicao">Selecione uma ou as duas opções de atendimento.</p>
   <div class="publico-opcoes">
-    <label class="publico-opcao"><input type="checkbox" name="atende_familia" value="true"><span>Atende Família</span></label>
-    <label class="publico-opcao"><input type="checkbox" name="atende_adolescente" value="true"><span>Atende Adolescente</span></label>
+    <label class="publico-opcao"><input type="checkbox" name="atende_familia" value="true"><span>Família</span></label>
+    <label class="publico-opcao"><input type="checkbox" name="atende_adolescente" value="true"><span>Adolescente</span></label>
   </div>
 </fieldset><label>ONG vinculada<select name="ong_id" id="editProfessionalOng"><option value="">Nenhuma ONG</option></select></label>
 <div class="edit-actions full-field"><button id="cancelProfessionalEdit" class="btn btn-secondary" type="button">Cancelar</button><button id="saveProfessionalEdit" class="btn btn-primary" type="submit">Salvar alterações</button></div>

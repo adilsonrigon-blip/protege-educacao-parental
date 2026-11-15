@@ -1,0 +1,5 @@
+PROTEGE v13.29 — correção de layout Público de atendimento
+Arquivos alterados: profissionais.html, cadastro-profissional.html, CSS v13.29 e teste de regressão.
+Aplicar sobre a v13.28; manter os arquivos de backend e SQL da v13.27.
+Correção: campo ocupa a linha inteira do grid, opções compactas e textos Família/Adolescente.
+Não foram alterados os nomes dos campos atende_familia e atende_adolescente nem as regras de negócio.
