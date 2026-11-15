@@ -1,0 +1,7 @@
+PATCH v13.26 — público de atendimento
+1. Executar supabase-v13.26-publico-atendimento.sql.
+2. Publicar apenas os arquivos HTML/JS alterados preservando os demais.
+3. IMPORTANTE: as Edge Functions swift-processor e administrar-profissional não constam do ZIP. Atualize-as para persistir atende_familia e atende_adolescente no pré-cadastro, copiar na aprovação e aceitar os campos em create/update-details. Sem essa atualização, os checkboxes podem aparecer mas não serão persistidos.
+4. Preencher manualmente os campos dos profissionais existentes (inicialmente false).
+5. O gatilho no banco bloqueia agendamentos novos/incompatíveis, inclusive fora da interface; pode afetar remarcações de cadastros antigos ainda não classificados.
+6. Testes de integração Supabase e navegador real não realizados neste ambiente.

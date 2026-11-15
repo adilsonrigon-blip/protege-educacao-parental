@@ -121,6 +121,7 @@
       if (international() && (!/^\+[1-9]\d{6,14}$/.test(phoneInput.value.replace(/[\s().-]/g,'')) || !numberInput.value.trim())) {msg.textContent='Informe celular internacional com DDI (+) e documento válido.';return;}
       const prof=publicForm.elements.especialidade; if(!prof.value.trim()){msg.textContent='Selecione uma profissão cadastrada.';prof.focus();return;}
       const fd = new FormData(publicForm);
+      if (!fd.has("atende_familia") && !fd.has("atende_adolescente")) { msg.textContent="Selecione pelo menos um público de atendimento."; return; }
       const estado = String(fd.get('estado') || '').trim().toUpperCase();
       if (!international() && !/^[A-Z]{2}$/.test(estado)) { msg.textContent = 'Informe a UF com duas letras, por exemplo SP.'; return; }
       submit.disabled = true; submit.textContent = 'Enviando...';
@@ -129,7 +130,7 @@
         const body = {
           nome: String(fd.get('nome') || '').trim(), email: String(fd.get('email') || '').trim().toLowerCase(), cpf: international()?null:window.ProtegeCpf.somenteDigitos(fd.get('cpf')), pais:String(fd.get('pais')||'BR'),tipo_documento:international()?String(fd.get('tipo_documento')||''): 'cpf',numero_documento:international()?String(fd.get('numero_documento')||'').trim():window.ProtegeCpf.somenteDigitos(fd.get('cpf')),
           data_nascimento: fd.get('data_nascimento') || null, cep: international()?String(fd.get('cep')||'').trim():window.ProtegeCep.somenteDigitos(fd.get('cep')), logradouro: String(fd.get('logradouro') || '').trim(), numero: String(fd.get('numero') || '').trim(), complemento: String(fd.get('complemento') || '').trim(), bairro: String(fd.get('bairro') || '').trim(), cidade: String(fd.get('cidade') || '').trim(), estado, celular: international()?String(fd.get('celular')||'').trim():window.ProtegeCelular.formatarCelular(fd.get('celular')),
-          especialidade: String(fd.get('especialidade') || '').trim(), formacao_origem: String(fd.get('formacao_origem') || '').trim(), formacao_educacao_parental: String(fd.get('formacao_educacao_parental') || ''),
+          atende_familia:fd.has("atende_familia"), atende_adolescente:fd.has("atende_adolescente"), especialidade: String(fd.get('especialidade') || '').trim(), formacao_origem: String(fd.get('formacao_origem') || '').trim(), formacao_educacao_parental: String(fd.get('formacao_educacao_parental') || ''),
           como_conheceu: String(fd.get('como_conheceu') || ''), motivacao: String(fd.get('motivacao') || '').trim(), consentimento_lgpd: fd.get('consentimento_lgpd') === 'on', senha: passwordInput.value
         };
         const { data, error } = await client.functions.invoke('swift-processor', { body });
