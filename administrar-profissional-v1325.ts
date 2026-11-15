@@ -121,6 +121,7 @@ Deno.serve(async (req) => {
       const id=String(payload.pre_cadastro_id||''),password=String(payload.password||''),status=payload.status==='inativo'?'inativo':'ativo';
       const {data:pre,error:preError}=await admin.from('pre_cadastro_profissionais').select('*').eq('id',id).single();
       if(preError||!pre)return json({error:'Pré-cadastro não encontrado.'},404);
+      if(!pre.atende_familia&&!pre.atende_adolescente)return json({error:'Defina pelo menos um público de atendimento antes da aprovação.'},400);
       if(pre.status==='aprovado')return json({error:'Este pré-cadastro já foi aprovado.'},409);
       if((pre.tipo_documento||'cpf')==='cpf'&&!cpfValido(pre.cpf))return json({error:'O CPF do pré-cadastro é inválido.'},400);
       const {data:cpfDup}=await admin.from('profissionais').select('id').eq('cpf',digits(pre.cpf||'')).maybeSingle();
@@ -141,7 +142,7 @@ Deno.serve(async (req) => {
         authId=created.user.id;createdAuth=true;
       }
 
-      const {data:professional,error:pError}=await admin.from('profissionais').insert({auth_user_id:authId,nome:pre.nome,email:pre.email,telefone:pre.celular,especialidade:pre.especialidade,cpf:pre.cpf?digits(pre.cpf):null,pais:pre.pais||'BR',tipo_documento:pre.tipo_documento||'cpf',numero_documento:pre.numero_documento||null,cep:pre.cep||null,logradouro:pre.logradouro||null,numero:pre.numero||null,complemento:pre.complemento||null,bairro:pre.bairro||null,cidade:pre.cidade||null,estado:pre.estado||null,status,updated_at:new Date().toISOString()}).select('*').single();
+      const {data:professional,error:pError}=await admin.from('profissionais').insert({auth_user_id:authId,nome:pre.nome,email:pre.email,telefone:pre.celular,especialidade:pre.especialidade,atende_familia:pre.atende_familia===true,atende_adolescente:pre.atende_adolescente===true,cpf:pre.cpf?digits(pre.cpf):null,pais:pre.pais||'BR',tipo_documento:pre.tipo_documento||'cpf',numero_documento:pre.numero_documento||null,cep:pre.cep||null,logradouro:pre.logradouro||null,numero:pre.numero||null,complemento:pre.complemento||null,bairro:pre.bairro||null,cidade:pre.cidade||null,estado:pre.estado||null,status,updated_at:new Date().toISOString()}).select('*').single();
       if(pError){if(createdAuth)await admin.auth.admin.deleteUser(authId);return json({error:pError.message},400)}
       const {error:profileError}=await admin.from('usuarios_perfis').upsert({user_id:authId,profissional_id:professional.id,nome:pre.nome,email:pre.email,perfil:'profissional',ativo:status==='ativo',updated_at:new Date().toISOString()},{onConflict:'user_id'});
       if(profileError){await admin.from('profissionais').delete().eq('id',professional.id);if(createdAuth)await admin.auth.admin.deleteUser(authId);return json({error:profileError.message},400)}
@@ -160,7 +161,7 @@ Deno.serve(async (req) => {
     if (action === 'list') {
       const paginated=payload.paginated===true;
       const page=Math.max(1,Number(payload.page||1)),pageSize=Math.min(100,Math.max(10,Number(payload.page_size||25)));
-      let pq=admin.from('profissionais').select('id, auth_user_id, nome, email, telefone, especialidade, status, ong_id, cpf, pais, tipo_documento, numero_documento, logradouro, cidade, estado, cep, created_at, updated_at, updated_by_email, ongs(id,nome,status)',{count:paginated?'exact':undefined}).order('nome',{ascending:true});
+      let pq=admin.from('profissionais').select('id, auth_user_id, nome, email, telefone, especialidade, status, ong_id, atende_familia, atende_adolescente, cpf, pais, tipo_documento, numero_documento, logradouro, cidade, estado, cep, created_at, updated_at, updated_by_email, ongs(id,nome,status)',{count:paginated?'exact':undefined}).order('nome',{ascending:true});
       const status=String(payload.status||''),ong=String(payload.ong_id||''),term=String(payload.q||'').trim().replace(/[,%()]/g,' ');if(status)pq=pq.eq('status',status);if(ong)pq=pq.eq('ong_id',ong);if(term)pq=pq.or(`nome.ilike.%${term}%,email.ilike.%${term}%,telefone.ilike.%${term}%,especialidade.ilike.%${term}%`);if(paginated){const from=(page-1)*pageSize;pq=pq.range(from,from+pageSize-1)}
       const [{data:profissionais,error:pError,count},{data:perfis,error:aError}]=await Promise.all([pq,admin.from('usuarios_perfis').select('profissional_id,perfil,ativo')]);if(pError)throw pError;if(aError)throw aError;const byProfessional=new Map((perfis||[]).map((x:any)=>[x.profissional_id,x]));let rows=(profissionais||[]).map((p:any)=>({...p,perfil:byProfessional.get(p.id)?.perfil||'profissional',acesso_ativo:byProfessional.get(p.id)?.ativo??(p.status==='ativo')}));const perfil=String(payload.perfil||'');if(perfil)rows=rows.filter((p:any)=>p.perfil===perfil);return json({profissionais:rows,count:count??rows.length,page,page_size:pageSize})
     }
@@ -179,6 +180,8 @@ Deno.serve(async (req) => {
       const especialidade = String(payload.especialidade || '').trim() || null
       const status = payload.status === 'inativo' ? 'inativo' : 'ativo'
       const ongId = payload.ong_id ? String(payload.ong_id) : null
+      const publico={atende_familia:payload.atende_familia===true,atende_adolescente:payload.atende_adolescente===true};
+      if(!publico.atende_familia&&!publico.atende_adolescente)return json({error:'Selecione pelo menos um público de atendimento.'},400)
       const extra={pais:String(payload.pais||'BR'),tipo_documento:String(payload.tipo_documento||'cpf'),numero_documento:String(payload.numero_documento||'').trim()||null,logradouro:String(payload.logradouro||'').trim()||null,cidade:String(payload.cidade||'').trim()||null,estado:String(payload.estado||'').trim()||null,cep:String(payload.cep||'').trim()||null}
 
       if (!nome || !email) return json({ error: 'Nome e e-mail são obrigatórios.' }, 400)
@@ -266,6 +269,7 @@ Deno.serve(async (req) => {
             email,
             telefone,
             especialidade,
+            ...publico,
             ...extra,
             ong_id: ongId,
             status,
@@ -343,6 +347,7 @@ Deno.serve(async (req) => {
           email,
           telefone,
           especialidade,
+          ...publico,
           ...extra,
           ong_id: ongId,
           status,
@@ -391,6 +396,8 @@ Deno.serve(async (req) => {
       const telefone = payload.telefone ? String(payload.telefone).trim() : null
       const especialidade = payload.especialidade ? String(payload.especialidade).trim() : null
       const ongId = payload.ong_id ? String(payload.ong_id) : null
+      const publico={atende_familia:payload.atende_familia===true,atende_adolescente:payload.atende_adolescente===true};
+      if(!publico.atende_familia&&!publico.atende_adolescente)return json({error:'Selecione pelo menos um público de atendimento.'},400)
       const extra={pais:String(payload.pais||'BR'),tipo_documento:String(payload.tipo_documento||'cpf'),numero_documento:String(payload.numero_documento||'').trim()||null,logradouro:String(payload.logradouro||'').trim()||null,cidade:String(payload.cidade||'').trim()||null,estado:String(payload.estado||'').trim()||null,cep:String(payload.cep||'').trim()||null}
       if (!profissionalId || !nome || !email) return json({ error: 'Profissional, nome e e-mail são obrigatórios.' }, 400)
 
@@ -411,7 +418,7 @@ Deno.serve(async (req) => {
       }
 
       const { error: profError } = await admin.from('profissionais').update({
-        nome,email,telefone,especialidade,...extra,ong_id:ongId,updated_at:new Date().toISOString(),
+        nome,email,telefone,especialidade,...publico,...extra,ong_id:ongId,updated_at:new Date().toISOString(),
         updated_by:editorId,updated_by_email:editorEmail,
       }).eq('id', profissionalId)
       if (profError) return json({ error: `Falha ao atualizar profissional: ${profError.message}` }, 400)
@@ -493,6 +500,8 @@ Deno.serve(async (req) => {
     if (action === 'set-ong') {
       const profissionalId = String(payload.profissional_id || '')
       const ongId = payload.ong_id ? String(payload.ong_id) : null
+      const publico={atende_familia:payload.atende_familia===true,atende_adolescente:payload.atende_adolescente===true};
+      if(!publico.atende_familia&&!publico.atende_adolescente)return json({error:'Selecione pelo menos um público de atendimento.'},400)
 
       if (ongId) {
         const { data: ong, error: ongError } = await admin

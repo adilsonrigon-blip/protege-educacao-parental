@@ -1,0 +1,27 @@
+PROTEGE — PATCH v13.27 — PÚBLICO DE ATENDIMENTO
+
+Conteúdo: apenas arquivos novos/alterados em relação ao ZIP original recebido.
+
+IMPLEMENTADO NO CÓDIGO
+- Checkboxes de Família e Adolescente no pré-cadastro e cadastro administrativo.
+- Validação de pelo menos um público.
+- Persistência de ambos os campos na Edge Function de pré-cadastro (fonte pre-cadastrar-profissional-v1325.ts; publicar no endpoint swift-processor).
+- Transferência das flags ao aprovar pré-cadastro e persistência em criação/edição administrativa.
+- Listagem de profissionais com flags e filtro no agendamento.
+- Script SQL com colunas e trigger de validação.
+
+TESTES
+- npm test: 9/9 passaram. ATENÇÃO: o ZIP original referenciava tests/cadastros-regression.test.mjs mas NÃO o incluía; foi criada uma suíte nova de verificações estáticas de regressão. NÃO é a suíte histórica completa.
+- node --check: script-v126.js, script.js e dois arquivos de pré-cadastro passaram.
+- Integração real com Supabase, migração SQL, navegador, mobile e fluxo de aprovação real: NÃO testados.
+
+PUBLICAÇÃO
+1. Backup do banco e homologação primeiro.
+2. Aplicar SQL no SQL Editor após conferir nomes/estrutura das tabelas reais.
+3. Publicar administrar-profissional-v1325.ts no endpoint administrar-profissional.
+4. Publicar pre-cadastrar-profissional-v1325.ts no endpoint swift-processor (nome da função publicado pode divergir do arquivo).
+5. Publicar HTML/JS preservando caminhos.
+6. Preencher os campos dos profissionais existentes e validar agendamentos legados.
+7. Executar testes integrados e móveis antes de produção.
+
+STATUS: PATCH DE HOMOLOGAÇÃO, NÃO APROVADO PARA PRODUÇÃO.

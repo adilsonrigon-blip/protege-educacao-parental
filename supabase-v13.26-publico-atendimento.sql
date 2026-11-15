@@ -8,6 +8,7 @@ CREATE OR REPLACE FUNCTION public.protege_validar_publico_agenda() RETURNS trigg
 DECLARE habilitado boolean;
 BEGIN
  IF NEW.profissional_id IS NULL THEN RETURN NEW; END IF;
+ IF (NEW.familia_id IS NULL) = (NEW.adolescente_id IS NULL) THEN RAISE EXCEPTION 'Selecione exatamente um público do agendamento'; END IF;
  SELECT CASE WHEN NEW.adolescente_id IS NOT NULL THEN atende_adolescente ELSE atende_familia END INTO habilitado FROM public.profissionais WHERE id=NEW.profissional_id AND status='ativo';
  IF habilitado IS DISTINCT FROM true THEN RAISE EXCEPTION 'Profissional não habilitado para o público do agendamento'; END IF;
  RETURN NEW;
