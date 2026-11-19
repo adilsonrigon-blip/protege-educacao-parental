@@ -3,6 +3,14 @@ async function loadPublicWhatsappFromDatabase() {
   const link = document.getElementById('publicWhatsappLink');
   if (!link) return;
 
+  // Um número definido na própria Home tem prioridade sobre a configuração antiga do banco.
+  const homeNumber = String(link.dataset.whatsappNumber || '').replace(/\D/g, '');
+  if (homeNumber) {
+    link.href = `https://wa.me/${homeNumber}`;
+    link.dataset.whatsappSource = 'home';
+    return;
+  }
+
   const cfg = window.PROTEGE_CONFIG || {};
   if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return;
 
