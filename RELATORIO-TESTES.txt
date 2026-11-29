@@ -1,7 +1,9 @@
-Suite completa: python -m unittest -q tests.test_full_platform
-----------------------------------------------------------------------
-Ran 894 tests in 0.544s
-
-OK
-
-Observação: testes automatizados de contrato e referências; validação visual em navegador e Supabase de produção não executadas.
+CORREÇÃO DO RODAPÉ — CADASTRO PÚBLICO
+Arquivo modificado: cadastro.html
+- Texto de privacidade posicionado entre o aviso e os botões.
+- Barra de botões deixa de ser sticky, evitando sobreposição.
+- Regras específicas para telas pequenas.
+TESTES: PASSOU verificações estruturais HTML e ordem dos elementos.
+NÃO EXECUTADOS: testes reais de navegador/mobile/Supabase.
+SUÍTE COMPLETA: ausente no projeto-fonte (tests/cadastros-regression.test.mjs).
+STATUS: homologação; não validado para produção.

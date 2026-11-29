@@ -37,8 +37,9 @@
 .public-cadastro-v138 #interestMessage.interest-message{display:none;position:relative;z-index:2;box-sizing:border-box;width:100%;margin:22px 0 14px;padding:14px 16px;border:1px solid #e5c4c4;border-radius:12px;background:#fff4f4;color:#802727;font-size:14px;font-weight:650;line-height:1.55;white-space:normal;overflow-wrap:anywhere;scroll-margin:110px;}
 .public-cadastro-v138 #interestMessage.interest-message:not(:empty){display:block;}
 .public-cadastro-v138 #interestMessage.interest-message[data-state="success"]{background:#f0faf4;border-color:#b7ddc5;color:#22643b;}
-.public-cadastro-v138 .registration-actions{z-index:1;}
-@media(max-width:650px){.public-cadastro-v138 #interestMessage.interest-message{margin:18px 0 12px;padding:12px 14px;scroll-margin:80px;}}
+.public-cadastro-v138 .registration-actions{position:static;bottom:auto;z-index:auto;backdrop-filter:none;margin:22px 0 0;padding:18px 0 0;background:transparent;border-top:1px solid #ede5f0;}
+.public-cadastro-v138 .privacy-note{display:block;position:static;clear:both;margin:16px 0 0;padding:0;text-align:left;font-size:13px;line-height:1.6;white-space:normal;overflow:visible;}
+@media(max-width:650px){.public-cadastro-v138 #interestMessage.interest-message{margin:18px 0 12px;padding:12px 14px;scroll-margin:80px;}.public-cadastro-v138 .registration-actions{margin:20px 0 0;padding:16px 0 0;}.public-cadastro-v138 .privacy-note{font-size:12.5px;}}
 </style>
 </head>
 <body class="public-cadastro-v138">
@@ -151,11 +152,11 @@
           </div>
 
           <p id="interestMessage" class="form-message interest-message" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+          <p class="privacy-note">Os dados serão utilizados pela equipe Protege exclusivamente para contato e avaliação de participação no programa.</p>
           <div class="registration-actions">
             <a class="btn btn-secondary" href="index.html">Voltar</a>
             <button id="interestSubmitBtn" class="btn btn-primary" type="submit">Enviar cadastro</button>
           </div>
-          <p class="privacy-note">Os dados serão utilizados pela equipe Protege exclusivamente para contato e avaliação de participação no programa.</p>
         </form>
       </div>
     </section>
