@@ -1,11 +1,13 @@
-CORREÇÃO INCREMENTAL - FAMÍLIAS
+PROTEGE — PACOTE INCREMENTAL PARA HOMOLOGAÇÃO (SOMENTE ARQUIVOS MODIFICADOS)
+Base: protege-educacao-parental-main (7).zip e patch anterior de revisão.
 
-Arquivos: script-v126.js (inclui correção anterior do autofill de profissionais) e familias-interessadas.html.
+Arquivos JS/HTML: correções de exibição/edição de CPF para famílias e adolescentes.
+Novo ajuste: edição de família legada com ambos CPFs vazios não envia campos de CPF no UPDATE, evitando o gatilho de validação. Novos CPFs continuam obrigatórios e validados na interface.
+SQL incluído: APENAS diagnóstico de adolescentes, não altera dados.
 
-Aprovar em Famílias interessadas agora chama converter_interesse_em_familia e grava família/filhos; o status final é convertido.
+NÃO incluído: SQL anterior supabase-cpf-integrado-2026-11.sql, pois continha backfill e trigger que falhou com 23 famílias sem CPF. NÃO o execute em produção.
 
-PRÉ-REQUISITO: RPC converter_interesse_em_familia instalada e permissão de administrador. Consulte supabase-v13-usuarios-perfis.sql no projeto.
+PENDÊNCIAS IMPORTANTES: validação transacional de unicidade de CPFs cruzados entre tabelas, preservação de CPF na conversão e testes reais do Supabase/browser/mobile. A RPC de conversão não foi inspecionada; não é possível certificar esses fluxos.
 
-A correção do autofill em profissionais.html do pacote anterior é separada; inclua profissionais.html daquele pacote se ainda não foi implantado.
-
-Não é possível validar conexão Supabase real nesta sessão. Faça homologação com cadastro de teste e confira as tabelas familias, filhos e familias_interessadas.
+Aplicar apenas em homologação, com backup. Substituir os arquivos de mesmo nome; não remover outros arquivos do projeto.
+O projeto base não contém tests/cadastros-regression.test.mjs, então npm test continua indisponível.

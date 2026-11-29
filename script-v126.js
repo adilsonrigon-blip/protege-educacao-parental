@@ -1044,7 +1044,17 @@ async function initFamiliesPage() {
       const patch={};
       ['responsavel1','responsavel2','cpf_responsavel1','cpf_responsavel2','telefone','email','cep','logradouro','numero','complemento','bairro','cidade','estado','status','observacoes'].forEach(k=>patch[k]=String(fd.get(k)||'').trim()||null);
       if(!patch.responsavel1||!patch.telefone) throw new Error('Mãe/responsável 1 e telefone são obrigatórios.');
-      Object.assign(patch,ProtegeApp.cpfPatch(fd.get('cpf_responsavel1'),fd.get('cpf_responsavel2')));
+      // Famílias legadas sem CPF: não incluir campos de CPF vazios no UPDATE.
+      // Novos CPFs informados continuam sujeitos à validação e ao gatilho do banco.
+      const cpfPrincipal=ProtegeApp.onlyDigits(fd.get('cpf_responsavel1'));
+      const cpfSecundario=ProtegeApp.onlyDigits(fd.get('cpf_responsavel2'));
+      const legadoSemCpf=!ProtegeApp.onlyDigits(activeFamily.cpf_responsavel1);
+      if(legadoSemCpf && !cpfPrincipal && !cpfSecundario){
+        delete patch.cpf_responsavel1;
+        delete patch.cpf_responsavel2;
+      }else{
+        Object.assign(patch,ProtegeApp.cpfPatch(cpfPrincipal,cpfSecundario));
+      }
       patch.estado=patch.estado?patch.estado.toUpperCase():null;
       await ProtegeApp.updateFamily(activeFamily.id,patch);
       for(const row of document.querySelectorAll('#familyChildrenEdit .child-edit-row')){
