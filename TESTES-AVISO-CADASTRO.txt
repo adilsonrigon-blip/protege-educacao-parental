@@ -1,0 +1,7 @@
+Correção: mensagem de CPF duplicado na tela Quero Participar
+PASSOU: estrutura HTML (aviso único, antes da barra de ações)
+PASSOU: sintaxe JavaScript (node --check)
+PASSOU: verificação estática de rolagem para erro e estado de sucesso
+NÃO EXECUTADOS: navegador real, mobile e Supabase de produção
+SUÍTE COMPLETA: indisponível na versão fonte (tests/cadastros-regression.test.mjs ausente)
+Status: pacote de homologação, NÃO validado para produção.

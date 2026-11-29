@@ -32,6 +32,14 @@
 <link rel="stylesheet" href="cadastro-endereco-alinhamento-v1.css?v=1">
 <link rel="stylesheet" href="cadastro-mobile-v2.css?v=2">
 <link rel="stylesheet" href="cadastro-consentimento-v3.css?v=3">
+<style>
+/* Cadastro publico: aviso visivel acima da barra fixa de acoes. */
+.public-cadastro-v138 #interestMessage.interest-message{display:none;position:relative;z-index:2;box-sizing:border-box;width:100%;margin:22px 0 14px;padding:14px 16px;border:1px solid #e5c4c4;border-radius:12px;background:#fff4f4;color:#802727;font-size:14px;font-weight:650;line-height:1.55;white-space:normal;overflow-wrap:anywhere;scroll-margin:110px;}
+.public-cadastro-v138 #interestMessage.interest-message:not(:empty){display:block;}
+.public-cadastro-v138 #interestMessage.interest-message[data-state="success"]{background:#f0faf4;border-color:#b7ddc5;color:#22643b;}
+.public-cadastro-v138 .registration-actions{z-index:1;}
+@media(max-width:650px){.public-cadastro-v138 #interestMessage.interest-message{margin:18px 0 12px;padding:12px 14px;scroll-margin:80px;}}
+</style>
 </head>
 <body class="public-cadastro-v138">
   <header class="site-header">
@@ -142,11 +150,11 @@
             <label for="consentimentoProtege">Autorizo o envio dessas informações à equipe Protege para contato sobre o programa.</label>
           </div>
 
+          <p id="interestMessage" class="form-message interest-message" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
           <div class="registration-actions">
             <a class="btn btn-secondary" href="index.html">Voltar</a>
             <button id="interestSubmitBtn" class="btn btn-primary" type="submit">Enviar cadastro</button>
           </div>
-          <p id="interestMessage" class="form-message" role="status" aria-live="polite"></p>
           <p class="privacy-note">Os dados serão utilizados pela equipe Protege exclusivamente para contato e avaliação de participação no programa.</p>
         </form>
       </div>
@@ -161,7 +169,7 @@
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config-v126.js?v=1391"></script>
-  <script src="script-v126.js?v=132431"></script>
+  <script src="script-v126.js?v=132432"></script>
 
 <script src="menu-ativo-v132414.js?v=132701" defer></script>
 </body>

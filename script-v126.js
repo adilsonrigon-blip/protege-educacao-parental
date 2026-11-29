@@ -657,7 +657,7 @@ function initInterestForm() {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    submit.disabled=true; submit.textContent='Enviando...'; message.textContent='';
+    submit.disabled=true; submit.textContent='Enviando...'; message.textContent=''; message.removeAttribute('data-state');
     const fd=new FormData(form);
     const id=ProtegeApp.uid();
     const cpf1=String(fd.get('cpf_responsavel1')||'').replace(/\D/g,'');
@@ -665,6 +665,7 @@ function initInterestForm() {
     const cpfValid=ProtegeApp.validCpf;
     if(!cpfValid(cpf1)|| (cpf2&&!cpfValid(cpf2)) || (cpf2===cpf1)){
       message.textContent='Informe CPF válido para o responsável 1 e, se preenchido, CPF diferente e válido para o responsável 2.';
+      message.scrollIntoView({behavior:'smooth',block:'center'});
       submit.disabled=false;submit.textContent='Enviar cadastro';return;
     }
     const family={
@@ -691,10 +692,12 @@ function initInterestForm() {
         if(res.error) throw res.error;
         message.textContent='Cadastro enviado com sucesso! A equipe Protege entrará em contato com você.';
       }
+      message.dataset.state='success';
       form.reset(); rows.innerHTML=`<div class="child-row"><label><span class="mobile-label">Nome do filho(a)</span><input name="childName[]" type="text" required placeholder="Nome"></label><label><span class="mobile-label">Idade</span><input name="childAge[]" type="number" required min="0" max="99" placeholder="Idade"></label><button class="small-btn remove-child" type="button" aria-label="Excluir filho" disabled>Excluir</button></div>`;
       message.scrollIntoView({behavior:'smooth',block:'center'});
     } catch(err) {
-      console.error(err); message.textContent=(err?.code==='23505')?'Este CPF já possui cadastro. Entre em contato com a equipe PROTEGE.':'Não foi possível enviar agora. Verifique os dados e tente novamente.';
+      console.error(err); message.removeAttribute('data-state'); message.textContent=(err?.code==='23505')?'Este CPF já possui cadastro. Entre em contato com a equipe PROTEGE.':'Não foi possível enviar agora. Verifique os dados e tente novamente.';
+      message.scrollIntoView({behavior:'smooth',block:'center'});
     } finally { submit.disabled=false; submit.textContent='Enviar cadastro'; updateRemoveButtons(); }
   });
   updateRemoveButtons();
