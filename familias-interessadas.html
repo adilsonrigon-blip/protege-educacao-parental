@@ -68,6 +68,10 @@
 <link rel="stylesheet" href="v13140.css?v=13140"><link rel="stylesheet" href="v13141.css?v=13142">
 <link rel="stylesheet" href="v13210.css?v=13210"><link rel="stylesheet" href="v13240.css?v=132429"><link rel="stylesheet" href="tipografia-leitura-v13247.css?v=13247">
 <link rel="stylesheet" href="tipografia-padrao-v132413.css?v=132413">
+
+<style>
+.protege-cpf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;grid-column:1/-1;width:100%;align-items:start}.protege-cpf-grid>label{display:flex;flex-direction:column;min-width:0;width:100%;gap:6px}.protege-cpf-grid input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;border:1px solid #e5dbe9;border-radius:10px;padding:10px 12px;font:inherit;background:#fff;color:#292333}@media(max-width:650px){.protege-cpf-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="app-page cadastro-workspace-page" data-requires-auth="true">
   <aside class="sidebar">
@@ -118,8 +122,8 @@
       <div class="dialog-head"><div><span class="section-label">FAMÍLIA INTERESSADA</span><h2 id="dialogFamilyName">Cadastro</h2></div><button class="dialog-close" value="cancel" aria-label="Fechar">×</button></div>
       <div id="leadDetails" class="lead-details"></div>
       <div class="form-grid lead-edit-grid">
-<label class="lead-field"><span>CPF responsável 1</span><input name="cpf_responsavel1" inputmode="numeric" maxlength="14" required autocomplete="off"></label>
-<label class="lead-field"><span>CPF responsável 2</span><input name="cpf_responsavel2" inputmode="numeric" maxlength="14" autocomplete="off"></label>
+<div class="protege-cpf-grid"><label class="lead-field"><span>CPF responsável 1</span><input name="cpf_responsavel1" inputmode="numeric" maxlength="14" required autocomplete="off"></label>
+<label class="lead-field"><span>CPF responsável 2</span><input name="cpf_responsavel2" inputmode="numeric" maxlength="14" autocomplete="off"></label></div>
         <label class="lead-field">
           <span>Status</span>
           <select id="leadEditStatus" name="status">

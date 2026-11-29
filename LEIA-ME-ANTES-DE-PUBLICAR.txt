@@ -1,0 +1,11 @@
+PROTEGE — PATCH PARA REVISÃO / NÃO HOMOLOGADO PARA PRODUÇÃO
+Base: protege-educacao-parental-main (7).zip + correção parcial anterior.
+Inclui: alinhamento dos dois CPFs nas telas de edição de famílias (desktop e mobile),
+formatação visual do CPF em adolescentes interessados e na edição dos adolescentes,
+mensagem de conflito de CPF e SQL diagnóstico para duplicidade de adolescentes.
+O cadastro definitivo de adolescentes já tinha índice único de CPF em V13.17.0.
+ATENÇÃO: unicidade cruzada entre interessados e definitivos, e entre papéis de responsáveis
+em famílias, ainda precisa de solução transacional no Supabase após inspeção da RPC.
+NÃO executar SQL de famílias em produção sem backup e revisão: contém triggers e backfill.
+O SQL de adolescentes é diagnóstico; índice sugerido está comentado.
+Não foram executados testes reais com Supabase, browser ou dispositivos móveis.

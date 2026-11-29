@@ -1,0 +1,4 @@
+('script-v126.js', 0, '')
+('adolescentes-admin-v13190.js', 0, '')
+('adolescentes-interessados-v13200.js', 0, '')
+('npm test', 1, "\n> protege-educacao-parental-tests@13.24.9 test\n> node --check script-v126.js && node --check script.js && node --test tests/cadastros-regression.test.mjs\n\nCould not find 'tests/cadastros-regression.test.mjs'\n")

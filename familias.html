@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="v13140.css?v=13140"><link rel="stylesheet" href="v13141.css?v=13142">
 <link rel="stylesheet" href="v13210.css?v=13210"><link rel="stylesheet" href="v13240.css?v=132429"><link rel="stylesheet" href="tipografia-leitura-v13247.css?v=13247">
 <link rel="stylesheet" href="tipografia-padrao-v132413.css?v=132413">
+
+<style>
+.protege-cpf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;grid-column:1/-1;width:100%;align-items:start}.protege-cpf-grid>label{display:flex;flex-direction:column;min-width:0;width:100%;gap:6px}.protege-cpf-grid input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;border:1px solid #e5dbe9;border-radius:10px;padding:10px 12px;font:inherit;background:#fff;color:#292333}@media(max-width:650px){.protege-cpf-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="app-page cadastro-workspace-page" data-requires-auth="true">
 <aside class="sidebar"><div class="sidebar-brand"><img src="logo-protege.jpeg" alt="Protege"></div><nav><a href="dashboard.html">Dashboard</a><details class="sidebar-group" open><summary>Cadastros</summary><div class="sidebar-submenu"><a href="familias-interessadas.html">Famílias interessadas <span id="sidebarLeadCount" class="nav-badge">0</span></a><a href="adolescentes-interessados.html">Adolescentes interessados <span id="sidebarAdolescentLeadCount" class="nav-badge">0</span></a><a href="pre-cadastro-profissionais.html">Pré-cadastros profissionais <span id="sidebarProfessionalPreCount" class="nav-badge">0</span></a><a class="active" href="familias.html">Famílias</a><a href="adolescentes.html">Adolescentes</a><a href="profissionais.html">Profissionais</a><a href="ongs.html">ONGs</a></div></details><a href="agenda.html">Agenda</a><a href="atendimentos.html">Atendimentos</a><a href="banners.html">Banners da Home</a><a href="conteudos.html">Conteúdos</a><a href="quem-somos-admin.html">Quem Somos</a><a href="relatorios.html">Relatórios</a><a href="auditoria.html">Auditoria</a></nav><button id="logoutBtn" class="sidebar-logout">Sair</button></aside>
@@ -22,7 +26,7 @@
 <section id="familyEditSection" class="record-edit-section" hidden>
 <form id="familyEditForm" class="form-grid record-edit-form">
 <label>Mãe / responsável 1<input name="responsavel1" required></label><label>Pai / responsável 2<input name="responsavel2"></label>
-<label>CPF responsável 1<input name="cpf_responsavel1" inputmode="numeric" maxlength="14" required autocomplete="off"></label><label>CPF responsável 2<input name="cpf_responsavel2" inputmode="numeric" maxlength="14" autocomplete="off"></label>
+<div class="protege-cpf-grid"><label>CPF responsável 1<input name="cpf_responsavel1" inputmode="numeric" maxlength="14" required autocomplete="off"></label><label>CPF responsável 2<input name="cpf_responsavel2" inputmode="numeric" maxlength="14" autocomplete="off"></label></div>
 <label>Telefone<input name="telefone" required inputmode="tel" autocomplete="tel"></label><label>E-mail<input name="email" type="email"></label>
 <label>CEP<input name="cep"></label><label>Rua / Avenida<input name="logradouro"></label><label>Número<input name="numero"></label>
 <label>Complemento<input name="complemento"></label><label>Bairro<input name="bairro"></label><label>Cidade<input name="cidade"></label>
