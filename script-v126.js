@@ -15,6 +15,17 @@ const ProtegeApp = (() => {
   function statusLabel(s) { return ({novo:'Novo',em_contato:'Em contato',aprovado:'Aprovado',nao_aprovado:'Não aprovado',convertido:'Convertido'})[s] || s; }
   function formatDate(v) { if (!v) return '—'; return new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(new Date(v)); }
   function onlyDigits(v='') { return String(v).replace(/\D/g,''); }
+  function validCpf(value) {
+    const cpf=onlyDigits(value);
+    if(!/^\d{11}$/.test(cpf)||/^(\d)\1{10}$/.test(cpf))return false;
+    for(const size of [9,10]){let sum=0;for(let i=0;i<size;i++)sum+=Number(cpf[i])*(size+1-i);let digit=(sum*10)%11;if(digit===10)digit=0;if(digit!==Number(cpf[size]))return false;}
+    return true;
+  }
+  function cpfPatch(cpf1,cpf2){
+    const a=onlyDigits(cpf1),b=onlyDigits(cpf2);
+    if(!validCpf(a)||b&&!validCpf(b)||a===b)throw new Error('Informe CPF válido para o responsável 1 e CPF diferente e válido para o responsável 2, quando preenchido.');
+    return {cpf_responsavel1:a,cpf_responsavel2:b||null};
+  }
 
   async function currentSession() {
     if (!configured) return localStorage.getItem('protegeLoggedIn') === 'true' ? { user: { email: 'modo@demonstracao.local' } } : null;
@@ -290,7 +301,7 @@ const ProtegeApp = (() => {
     }
   }
 
-  return {configured,db,esc,statusLabel,formatDate,onlyDigits,uid,getLocalLeads,setLocalLeads,currentSession,requireAuth,loadLeads,updateLead,loadOngs,saveOng,updateOng,loadFamilies,loadAdolescents,loadFamiliesPage,updateFamilyOng,updateFamily,updateChild,saveChild,convertLead,loadProfessionals,saveProfessional,manageProfessionalAccess,loadProfessionalsWithAccess,createProfessionalWithAccess,updateProfessionalAccess,resetProfessionalPassword,updateProfessionalOng,updateProfessionalDetails,loadAttendances,loadAttendancesPage,saveAttendance,loadAttendanceEvolutions,saveAttendanceEvolution,loadSchedules,getSchedule,saveSchedule,updateSchedule,countNewLeads};
+  return {configured,db,esc,statusLabel,formatDate,onlyDigits,validCpf,cpfPatch,uid,getLocalLeads,setLocalLeads,currentSession,requireAuth,loadLeads,updateLead,loadOngs,saveOng,updateOng,loadFamilies,loadAdolescents,loadFamiliesPage,updateFamilyOng,updateFamily,updateChild,saveChild,convertLead,loadProfessionals,saveProfessional,manageProfessionalAccess,loadProfessionalsWithAccess,createProfessionalWithAccess,updateProfessionalAccess,resetProfessionalPassword,updateProfessionalOng,updateProfessionalDetails,loadAttendances,loadAttendancesPage,saveAttendance,loadAttendanceEvolutions,saveAttendanceEvolution,loadSchedules,getSchedule,saveSchedule,updateSchedule,countNewLeads};
 })();
 
 // =========================================================
@@ -651,7 +662,7 @@ function initInterestForm() {
     const id=ProtegeApp.uid();
     const cpf1=String(fd.get('cpf_responsavel1')||'').replace(/\D/g,'');
     const cpf2=String(fd.get('cpf_responsavel2')||'').replace(/\D/g,'');
-    const cpfValid=(cpf)=>{if(!/^\d{11}$/.test(cpf)||/^(\d)\1{10}$/.test(cpf))return false;for(const size of [9,10]){let sum=0;for(let i=0;i<size;i++)sum+=Number(cpf[i])*(size+1-i);let check=(sum*10)%11;if(check===10)check=0;if(check!==Number(cpf[size]))return false;}return true;};
+    const cpfValid=ProtegeApp.validCpf;
     if(!cpfValid(cpf1)|| (cpf2&&!cpfValid(cpf2)) || (cpf2===cpf1)){
       message.textContent='Informe CPF válido para o responsável 1 e, se preenchido, CPF diferente e válido para o responsável 2.';
       submit.disabled=false;submit.textContent='Enviar cadastro';return;
@@ -726,11 +737,14 @@ async function initLeadsPage() {
     active=leads.find(x=>x.id===id); if(!active)return;
     document.getElementById('dialogFamilyName').textContent=active.responsavel1;
     document.getElementById('leadEditStatus').value=active.status;
+    editForm.elements.cpf_responsavel1.value=active.cpf_responsavel1||'';
+    editForm.elements.cpf_responsavel2.value=active.cpf_responsavel2||'';
     document.getElementById('leadNotes').value=active.observacoes||'';
     document.getElementById('leadWhatsapp').href=`https://wa.me/55${ProtegeApp.onlyDigits(active.telefone)}?text=${encodeURIComponent(`Olá, ${active.responsavel1}! Aqui é da equipe Protege Educação Parental. Recebemos seu cadastro de interesse no programa.`)}`;
     const ch=childrenOf(active);
     document.getElementById('leadDetails').innerHTML=`
       <div class="detail-card"><span>Responsáveis</span><b>${ProtegeApp.esc(active.responsavel1)}</b>${active.responsavel2?`<small>${ProtegeApp.esc(active.responsavel2)}</small>`:''}</div>
+      <div class="detail-card"><span>CPFs</span><b>${ProtegeApp.esc(active.cpf_responsavel1||'Não informado')}</b><small>${ProtegeApp.esc(active.cpf_responsavel2||'')}</small></div>
       <div class="detail-card"><span>Contato</span><b>${ProtegeApp.esc(active.telefone)}</b><small>${ProtegeApp.esc(active.email||'Sem e-mail')}</small></div>
       <div class="detail-card detail-wide"><span>Endereço</span><b>${ProtegeApp.esc(active.logradouro)}, ${ProtegeApp.esc(active.numero)}${active.complemento?' · '+ProtegeApp.esc(active.complemento):''}</b><small>${ProtegeApp.esc(active.bairro)} · ${ProtegeApp.esc(active.cidade)}/${ProtegeApp.esc(active.estado)} · CEP ${ProtegeApp.esc(active.cep)}</small></div>
       <div class="detail-card detail-wide"><span>Filhos</span>${ch.length?ch.map(c=>`<div class="child-chip"><b>${ProtegeApp.esc(c.nome)}</b><small>${ProtegeApp.esc(c.idade)} ano(s)</small></div>`).join(''):'<small>Nenhum filho cadastrado.</small>'}</div>`;
@@ -744,6 +758,7 @@ async function initLeadsPage() {
     const msg=document.getElementById('leadDialogMessage');
     const status=document.getElementById('leadEditStatus').value;
     const observacoes=document.getElementById('leadNotes').value.trim()||null;
+    let cpfs;try{cpfs=ProtegeApp.cpfPatch(editForm.elements.cpf_responsavel1.value,editForm.elements.cpf_responsavel2.value);}catch(err){msg.textContent=err.message;return;}
     const saveButton=editForm.querySelector('button[type="submit"]');
     if(status==='convertido'&&active.status!=='convertido'){
       msg.textContent='Para converter, selecione Aprovado ou use o botão Converter em família.';return;
@@ -758,14 +773,14 @@ async function initLeadsPage() {
       if(status==='aprovado'){
         // A RPC faz a inserção de família/filhos e a mudança para "convertido" na mesma transação.
         // Não marcar "aprovado" isoladamente: isso deixaria a família fora da tabela familias.
-        await ProtegeApp.updateLead(active.id,{observacoes});
+        await ProtegeApp.updateLead(active.id,{observacoes,...cpfs});
         const familyId=await ProtegeApp.convertLead(active.id);
         if(!familyId)throw new Error('A conversão não retornou o identificador da família.');
         msg.textContent='Família e filhos cadastrados com sucesso.';
         await refresh();
         window.location.href=`familias.html?id=${encodeURIComponent(familyId)}`;
       }else{
-        await ProtegeApp.updateLead(active.id,{status,observacoes});
+        await ProtegeApp.updateLead(active.id,{status,observacoes,...cpfs});
         msg.textContent='Alterações salvas.';await refresh();
         setTimeout(()=>dialog.close(),450);
       }
@@ -780,8 +795,10 @@ async function initLeadsPage() {
     const msg=document.getElementById('leadDialogMessage');
     if(active.status==='convertido'){ msg.textContent='Esta família já foi convertida.'; return; }
     if(!confirm(`Converter o cadastro de ${active.responsavel1} em família atendida?`)) return;
+    let cpfs;try{cpfs=ProtegeApp.cpfPatch(editForm.elements.cpf_responsavel1.value,editForm.elements.cpf_responsavel2.value);}catch(err){msg.textContent=err.message;return;}
     btn.disabled=true; msg.textContent='Convertendo família e filhos...';
     try{
+      await ProtegeApp.updateLead(active.id,cpfs);
       const familyId=await ProtegeApp.convertLead(active.id);
       msg.textContent='Família convertida com sucesso. Abrindo cadastro...';
       await refresh();
@@ -905,6 +922,7 @@ async function initFamiliesPage() {
     const ch=childrenOf(f);
     document.getElementById('familyDetails').innerHTML=`
       <div class="detail-card"><span>Responsáveis</span><b>${ProtegeApp.esc(f.responsavel1)}</b>${f.responsavel2?`<small>${ProtegeApp.esc(f.responsavel2)}</small>`:''}</div>
+      <div class="detail-card"><span>CPFs</span><b>${ProtegeApp.esc(f.cpf_responsavel1||'Não informado')}</b><small>${ProtegeApp.esc(f.cpf_responsavel2||'')}</small></div>
       <div class="detail-card"><span>Contato</span><b>${ProtegeApp.esc(f.telefone||'—')}</b><small>${ProtegeApp.esc(f.email||'Sem e-mail')}</small></div>
       <div class="detail-card"><span>ONG vinculada</span><b>${ProtegeApp.esc(f.ongs?.nome||'Nenhuma')}</b></div>
       <div class="detail-card detail-wide"><span>Endereço</span><b>${ProtegeApp.esc(f.logradouro||'')}${f.numero?', '+ProtegeApp.esc(f.numero):''}${f.complemento?' · '+ProtegeApp.esc(f.complemento):''}</b><small>${ProtegeApp.esc(f.bairro||'')} · ${ProtegeApp.esc(f.cidade||'')}${f.estado?'/'+ProtegeApp.esc(f.estado):''} · CEP ${ProtegeApp.esc(f.cep||'')}</small></div>
@@ -927,7 +945,7 @@ async function initFamiliesPage() {
   }
   function fillFamilyEdit(f){
     const form=document.getElementById('familyEditForm'); if(!form)return;
-    ['responsavel1','responsavel2','telefone','email','cep','logradouro','numero','complemento','bairro','cidade','estado','status','observacoes'].forEach(k=>{
+    ['responsavel1','responsavel2','cpf_responsavel1','cpf_responsavel2','telefone','email','cep','logradouro','numero','complemento','bairro','cidade','estado','status','observacoes'].forEach(k=>{
       const el=form.elements[k]; if(el) el.value=f[k]??'';
     });
     const box=document.getElementById('familyChildrenEdit');
@@ -1024,8 +1042,9 @@ async function initFamiliesPage() {
     b.disabled=true;m.textContent='Salvando alterações...';
     try{
       const patch={};
-      ['responsavel1','responsavel2','telefone','email','cep','logradouro','numero','complemento','bairro','cidade','estado','status','observacoes'].forEach(k=>patch[k]=String(fd.get(k)||'').trim()||null);
+      ['responsavel1','responsavel2','cpf_responsavel1','cpf_responsavel2','telefone','email','cep','logradouro','numero','complemento','bairro','cidade','estado','status','observacoes'].forEach(k=>patch[k]=String(fd.get(k)||'').trim()||null);
       if(!patch.responsavel1||!patch.telefone) throw new Error('Mãe/responsável 1 e telefone são obrigatórios.');
+      Object.assign(patch,ProtegeApp.cpfPatch(fd.get('cpf_responsavel1'),fd.get('cpf_responsavel2')));
       patch.estado=patch.estado?patch.estado.toUpperCase():null;
       await ProtegeApp.updateFamily(activeFamily.id,patch);
       for(const row of document.querySelectorAll('#familyChildrenEdit .child-edit-row')){

@@ -1,0 +1,7 @@
+PROTEGE — pacote de revisão CPF (NÃO HOMOLOGADO PARA PRODUÇÃO)
+Arquivos alterados: script-v126.js, familias.html, familias-interessadas.html; SQL novo supabase-cpf-integrado-2026-11.sql.
+Inclui campos de edição de CPFs, validação no cliente, gravação de alterações e cópia na conversão por gatilho.
+ATENÇÃO: executar backup e revisar SQL com administrador do banco. O gatilho não garante unicidade concorrente global sem tabela central e índices adequados. O SQL não foi executado no Supabase real.
+O script SQL contém consultas de diagnóstico; registros legados sem CPF precisam de saneamento.
+TESTES: node --check script-v126.js APROVADO; npm test FALHOU porque tests/cadastros-regression.test.mjs não está no ZIP original. Não foram executados testes de integração, mobile ou interface.
+NÃO PUBLICAR sem validação e homologação de todos os fluxos.
