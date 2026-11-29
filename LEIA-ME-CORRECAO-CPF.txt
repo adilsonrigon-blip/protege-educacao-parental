@@ -1,0 +1,7 @@
+Correção parcial CPF famílias (29/11/2026)
+Arquivos: script-v126.js e supabase-correcao-cpf-familias-2026-11.sql.
+O formulário cadastro.html já contém CPF obrigatório, mas o script ignorava os campos no objeto enviado ao Supabase. Agora envia ambos, valida dígitos verificadores e trata duplicidade 23505.
+ATENÇÃO: executar SQL no Supabase antes do deploy do JS. Revisar duplicidades reportadas pelo SELECT e políticas RLS. O índice protege CPF do responsável 1 na tabela familias_interessadas, mas não garante unicidade entre tabelas ou para CPF do responsável 2.
+Não foi possível verificar o fluxo de aprovação para a tabela definitiva nem fazer teste real no Supabase. Necessária auditoria adicional desse fluxo e da unicidade entre ambas as tabelas.
+Teste: node --check script-v126.js passou. npm test falhou porque tests/cadastros-regression.test.mjs não está presente no ZIP recebido.
+Não publicar como correção final sem testes de integração.
